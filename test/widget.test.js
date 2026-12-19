@@ -269,7 +269,10 @@ test('묶음: 가짜 Scriptable에서 모든 크기·종류가 오류 없이 위
     const api = log.requests.filter(u => u.includes('open-meteo'));
     assert.equal(api.length, apiCalls, label);
     if (apiCalls) assert.match(api[0], /^https:\/\/(api|previous-runs-api)\.open-meteo\.com\/v1\/forecast\?latitude=36\.019&longitude=129\.343&/);
-    assert.ok(w.refreshAfterDate.getTime() > now && w.url.startsWith('https://'), label);
+    assert.ok(w.refreshAfterDate.getTime() > now, label);
+    // 받아오기 스크립트로 띄우면 링크가 빈 주소(공백 한 칸)라 눌러도 아무것도 열리지 않는다
+    if (src === code) assert.ok(w.url.startsWith('https://'), label);
+    else assert.equal(w.url, ' ', label);
     if (family === 'accessoryInline') assert.match(w.texts[0], /^관측 \d+ · /);
     else if (family === 'accessoryRectangular') assert.equal(w.texts.length, 3);
     else if (family === 'accessoryCircular') assert.ok(w.image.n > 0, label);

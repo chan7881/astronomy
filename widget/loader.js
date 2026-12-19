@@ -24,5 +24,7 @@ if (!(Date.now() - asked < 180e3)) try {
   try { if (fm.fileExists(askFile)) fm.remove(askFile); } catch (e2) { /* 그만 */ }
 }
 if (!code) throw new Error('위젯 스크립트를 받지 못했습니다. 인터넷 연결을 확인하세요.');
+// 위젯을 눌러도 아무것도 열리지 않게 — 받은 스크립트의 링크(w.url = SITE)를 빈 주소(공백 한 칸)로 바꿔 실행한다
+code = code.replace(/^([ \t]*\w+\.url)[ \t]*=[ \t]*SITE[ \t]*;?[ \t]*$/m, "$1 = ' ';");
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 await new AsyncFunction(code)();
